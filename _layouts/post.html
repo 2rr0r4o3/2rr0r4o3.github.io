@@ -2,7 +2,7 @@
 layout: default
 ---
 {% assign language = page.lang | default: site.lang %}
-{% assign labels = site.data.post_labels[language] | default: site.data.post_labels.ko %}
+{% assign labels = site.data.post_labels[language] | default: site.data.post_labels.en %}
 {% assign contents_count = page.contents | size %}
 {% assign sources_count = page.sources | size %}
 {% assign corrections_count = page.corrections | size %}

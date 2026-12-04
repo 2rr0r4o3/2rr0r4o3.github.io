@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="archive">
-  <h1 class="archive-title">분석 기록</h1>
+  <h1 class="archive-title">Research archive</h1>
 
   {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
   {% for year in years %}
@@ -19,7 +19,7 @@ layout: default
   </section>
   {% else %}
   <div class="archive-empty">
-    <p>아직 발행한 글이 없습니다.</p>
+    <p>No posts yet.</p>
   </div>
   {% endfor %}
 </div>
