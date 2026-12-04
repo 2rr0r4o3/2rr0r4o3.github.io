@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="archive">
-  <h1 class="archive-title">Research archive</h1>
+  <h1 class="archive-title">Post</h1>
 
   {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
   {% for year in years %}
