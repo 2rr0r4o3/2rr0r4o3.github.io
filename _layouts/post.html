@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{% assign contents_count = page.contents | size %}
+{% assign sources_count = page.sources | size %}
+{% assign corrections_count = page.corrections | size %}
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+
+    {% if page.date or page.target or page.cve or page.last_modified_at or page.preview %}
+    <dl class="post-meta">
+      {% if page.date or page.preview %}
+      <div>
+        <dt>발행일</dt>
+        <dd>
+          {% if page.date %}
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+          {% else %}
+          YYYY-MM-DD
+          {% endif %}
+        </dd>
+      </div>
+      {% endif %}
+
+      {% if page.target or page.preview %}
+      <div>
+        <dt>대상</dt>
+        <dd>{{ page.target | default: "구성 요소" | escape }}</dd>
+      </div>
+      {% endif %}
+
+      {% if page.cve %}
+      <div>
+        <dt>CVE</dt>
+        <dd>{{ page.cve | escape }}</dd>
+      </div>
+      {% endif %}
+
+      {% if page.last_modified_at %}
+      <div>
+        <dt>수정일</dt>
+        <dd><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y-%m-%d" }}</time></dd>
+      </div>
+      {% endif %}
+    </dl>
+    {% endif %}
+  </header>
+
+  <div class="post-grid">
+    {% if contents_count > 0 %}
+    <aside class="post-aside">
+      <nav class="post-toc" aria-labelledby="post-contents-label">
+        <h2 id="post-contents-label">목차</h2>
+        <ul>
+          {% for section in page.contents %}
+          <li><a href="#{{ section.id | escape }}">{{ section.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </aside>
+    {% endif %}
+
+    <div class="post-content">
+      {{ content }}
+
+      {% if sources_count > 0 or corrections_count > 0 %}
+      <footer class="post-footer">
+        {% if sources_count > 0 %}
+        <section class="post-sources" aria-labelledby="sources">
+          <h2 id="sources">출처</h2>
+          <ul>
+            {% for source in page.sources %}
+            <li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        {% if corrections_count > 0 %}
+        <section class="post-corrections" aria-labelledby="corrections">
+          <h2 id="corrections">변경 이력</h2>
+          <ul>
+            {% for correction in page.corrections %}
+            <li>
+              {% if correction.date %}
+              <time datetime="{{ correction.date | date_to_xmlschema }}">{{ correction.date | date: "%Y-%m-%d" }}</time>
+              {% elsif page.preview %}
+              <span class="post-correction-date">YYYY-MM-DD</span>
+              {% endif %}
+              <span>{{ correction.note | escape }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      </footer>
+      {% endif %}
+    </div>
+  </div>
+</article>

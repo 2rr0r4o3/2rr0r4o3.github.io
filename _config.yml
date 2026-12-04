@@ -1,0 +1,18 @@
+title: 2rr0r4o3
+lang: ko
+url: https://2rr0r4o3.github.io
+timezone: Asia/Seoul
+theme: null
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

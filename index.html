@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<div class="archive">
+  <h1 class="archive-title">분석 기록</h1>
+
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="archive-year" aria-labelledby="year-{{ year.name }}">
+    <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+    <ul class="archive-posts">
+      {% for post in year.items %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <div class="archive-empty">
+    <p>아직 발행한 글이 없습니다.</p>
+    <a href="{{ '/template/' | relative_url }}">분석 문서 템플릿 보기</a>
+  </div>
+  {% endfor %}
+</div>
