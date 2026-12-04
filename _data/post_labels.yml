@@ -1,0 +1,14 @@
+en:
+  published: Published
+  target: Target
+  updated: Updated
+  contents: Contents
+  sources: References
+  corrections: Correction history
+ko:
+  published: 발행일
+  target: 대상
+  updated: 수정일
+  contents: 목차
+  sources: 출처
+  corrections: 변경 이력

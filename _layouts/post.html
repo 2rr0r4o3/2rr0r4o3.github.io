@@ -1,6 +1,8 @@
 ---
 layout: default
 ---
+{% assign language = page.lang | default: site.lang %}
+{% assign labels = site.data.post_labels[language] | default: site.data.post_labels.ko %}
 {% assign contents_count = page.contents | size %}
 {% assign sources_count = page.sources | size %}
 {% assign corrections_count = page.corrections | size %}
@@ -8,25 +10,19 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">{{ page.title | escape }}</h1>
 
-    {% if page.date or page.target or page.cve or page.last_modified_at or page.preview %}
+    {% if page.date or page.target or page.cve or page.last_modified_at %}
     <dl class="post-meta">
-      {% if page.date or page.preview %}
+      {% if page.date %}
       <div>
-        <dt>발행일</dt>
-        <dd>
-          {% if page.date %}
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
-          {% else %}
-          YYYY-MM-DD
-          {% endif %}
-        </dd>
+        <dt>{{ labels.published }}</dt>
+        <dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></dd>
       </div>
       {% endif %}
 
-      {% if page.target or page.preview %}
+      {% if page.target %}
       <div>
-        <dt>대상</dt>
-        <dd>{{ page.target | default: "구성 요소" | escape }}</dd>
+        <dt>{{ labels.target }}</dt>
+        <dd>{{ page.target | escape }}</dd>
       </div>
       {% endif %}
 
@@ -39,7 +35,7 @@ layout: default
 
       {% if page.last_modified_at %}
       <div>
-        <dt>수정일</dt>
+        <dt>{{ labels.updated }}</dt>
         <dd><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y-%m-%d" }}</time></dd>
       </div>
       {% endif %}
@@ -51,7 +47,7 @@ layout: default
     {% if contents_count > 0 %}
     <aside class="post-aside">
       <nav class="post-toc" aria-labelledby="post-contents-label">
-        <h2 id="post-contents-label">목차</h2>
+        <h2 id="post-contents-label">{{ labels.contents }}</h2>
         <ul>
           {% for section in page.contents %}
           <li><a href="#{{ section.id | escape }}">{{ section.title | escape }}</a></li>
@@ -68,7 +64,7 @@ layout: default
       <footer class="post-footer">
         {% if sources_count > 0 %}
         <section class="post-sources" aria-labelledby="sources">
-          <h2 id="sources">출처</h2>
+          <h2 id="sources">{{ labels.sources }}</h2>
           <ul>
             {% for source in page.sources %}
             <li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a></li>
@@ -79,14 +75,12 @@ layout: default
 
         {% if corrections_count > 0 %}
         <section class="post-corrections" aria-labelledby="corrections">
-          <h2 id="corrections">변경 이력</h2>
+          <h2 id="corrections">{{ labels.corrections }}</h2>
           <ul>
             {% for correction in page.corrections %}
             <li>
               {% if correction.date %}
               <time datetime="{{ correction.date | date_to_xmlschema }}">{{ correction.date | date: "%Y-%m-%d" }}</time>
-              {% elsif page.preview %}
-              <span class="post-correction-date">YYYY-MM-DD</span>
               {% endif %}
               <span>{{ correction.note | escape }}</span>
             </li>

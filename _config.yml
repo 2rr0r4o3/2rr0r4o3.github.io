@@ -12,6 +12,7 @@ defaults:
       layout: post
 
 exclude:
+  - _templates
   - AGENTS.md
   - Gemfile
   - Gemfile.lock

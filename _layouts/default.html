@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
-  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <a class="skip-link" href="#main" lang="ko">본문으로 건너뛰기</a>
   <header class="site-header frame">
     <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <nav class="site-nav" aria-label="주 메뉴">
+    <nav class="site-nav" aria-label="주 메뉴" lang="ko">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글 목록</a>
-      <a href="{{ '/template/' | relative_url }}"{% if page.url == '/template/' %} aria-current="page"{% endif %}>템플릿</a>
+      <a href="{{ '/about/' | relative_url }}" lang="en"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About me</a>
     </nav>
   </header>
 

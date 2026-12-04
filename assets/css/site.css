@@ -174,8 +174,7 @@ a:hover {
 
 .archive-posts time,
 .post-meta time,
-.post-corrections time,
-.post-correction-date {
+.post-corrections time {
   font-family: var(--mono);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
@@ -202,12 +201,8 @@ a:hover {
 }
 
 .archive-empty p {
-  margin: 0 0 0.55rem;
+  margin: 0;
   color: var(--muted);
-}
-
-.archive-empty a {
-  font-size: 0.9375rem;
 }
 
 .post {
@@ -441,7 +436,7 @@ a:hover {
   grid-column: 1 / -1;
 }
 
-.post-corrections :is(time, .post-correction-date) {
+.post-corrections time {
   color: var(--muted);
 }
 
