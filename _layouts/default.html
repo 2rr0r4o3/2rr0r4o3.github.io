@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  {% if page.description %}
-  <meta name="description" content="{{ page.description | escape }}">
+  {% seo %}
+  {% if page.alternate_en and page.alternate_ko %}
+  <link rel="alternate" hreflang="en" href="{{ page.alternate_en | absolute_url | escape }}">
+  <link rel="alternate" hreflang="ko" href="{{ page.alternate_ko | absolute_url | escape }}">
+  <link rel="alternate" hreflang="x-default" href="{{ page.alternate_en | absolute_url | escape }}">
   {% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>

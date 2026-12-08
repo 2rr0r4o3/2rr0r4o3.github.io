@@ -6,6 +6,8 @@ description: "Mark-Compact가 weak target의 marking 시점 class를 worklist에
 date: 2026-12-07 00:00:00 +0900
 target: V8 Mark-Compact GC
 permalink: /ko/2026/12/07/chromium-issue-349788229.html
+alternate_en: /2026/12/07/chromium-issue-349788229.html
+alternate_ko: /ko/2026/12/07/chromium-issue-349788229.html
 contents:
   - id: summary
     title: target이 바뀌기 전에 분류된 weak slot

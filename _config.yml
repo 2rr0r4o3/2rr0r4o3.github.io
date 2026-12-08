@@ -1,8 +1,19 @@
 title: 2rr0r4o3
+description: Root-cause analyses of vulnerabilities in browser engines and the Linux kernel.
 lang: en
 url: https://2rr0r4o3.github.io
+baseurl: ""
+repository: 2rr0r4o3/2rr0r4o3.github.io
 timezone: Asia/Seoul
 theme: null
+
+author:
+  name: 2rr0r4o3
+  url: https://2rr0r4o3.github.io/about/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 defaults:
   - scope:

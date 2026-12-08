@@ -6,6 +6,8 @@ description: "Maglev의 lazy-deopt point 누락이 saved return PC를 손상시�
 date: 2026-12-04 00:00:00 +0900
 target: V8 Maglev
 permalink: /ko/2026/12/04/chromium-issue-339759428.html
+alternate_en: /2026/12/04/chromium-issue-339759428.html
+alternate_ko: /ko/2026/12/04/chromium-issue-339759428.html
 contents:
 
   - id: summary

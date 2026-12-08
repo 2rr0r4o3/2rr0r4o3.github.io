@@ -1,8 +1,11 @@
 ---
 layout: post
 title: About me
+description: About 2rr0r4o3 and the vulnerability research documented on this site.
 lang: en
 permalink: /about/
+alternate_en: /about/
+alternate_ko: /about/ko/
 ---
 
 > [Korean version: link]({{ '/about/ko/' | relative_url }}){: hreflang="ko"}
