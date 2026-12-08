@@ -26,7 +26,7 @@ contents:
 sources:
   - title: Chromium 이슈 349788229
     url: https://issues.chromium.org/issues/349788229
-  - title: 중복 리포트 (Chromium 이슈 350256147)
+  - title: Chromium 이슈 350256147 (Fixed)
     url: https://issues.chromium.org/issues/350256147
   - title: 최초 JavaScript PoC
     url: https://issuetracker.google.com/action/issues/349788229/attachments/57528461
@@ -277,7 +277,7 @@ inner call은 `Smi`를 spread하고 slot을 uninitialized 상태로 남긴다. o
 
 ### `StoreIC`가 하나의 handler word를 세 번 바꾼다
 
-중복 리포트는 named non-keyed `StoreIC`를 사용한다. ([중복 리포트 attachment](https://issuetracker.google.com/action/issues/350256147/attachments/57612396))
+이슈 350256147은 named non-keyed `StoreIC`를 사용한다. ([이슈 350256147 attachment](https://issuetracker.google.com/action/issues/350256147/attachments/57612396))
 
 ```js
 function* f0(root = this, level = 0) {
