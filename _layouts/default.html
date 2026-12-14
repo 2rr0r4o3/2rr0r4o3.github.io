@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.url == '/' %}
+  <meta name="google-site-verification" content="jj7fFaZBZz_E38fY2qDF9FA8SEnEo2JqslkznJtOkIg" />
+  {% endif %}
   {% seo %}
   {% if page.alternate_en and page.alternate_ko %}
   <link rel="alternate" hreflang="en" href="{{ page.alternate_en | absolute_url | escape }}">
