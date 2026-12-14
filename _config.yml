@@ -24,7 +24,11 @@ defaults:
 
 exclude:
   - _templates
+  - _tests
   - AGENTS.md
   - Gemfile
   - Gemfile.lock
+  - node_modules
+  - package.json
+  - package-lock.json
   - vendor
