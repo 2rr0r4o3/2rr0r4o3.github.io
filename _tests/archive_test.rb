@@ -24,11 +24,11 @@ class ArchiveTest < Minitest::Test
 
     archive = render_archive(posts)
     assert_equal ["V8", "Linux kernel", "Project"], archive.css("section h2").map(&:text)
-    assert_equal ["Issue 9", "Issue 99", "Issue 100"], titles_in(archive, "v8")
-    assert_equal ["CVE-2024-99999", "CVE-2024-100000", "CVE-2025-9999", "CVE-2025-10000"],
+    assert_equal ["Issue 100", "Issue 99", "Issue 9"], titles_in(archive, "v8")
+    assert_equal ["CVE-2025-10000", "CVE-2025-9999", "CVE-2024-100000", "CVE-2024-99999"],
                  titles_in(archive, "linux-kernel")
     assert_equal ["Newest project", "Older project"], titles_in(archive, "project")
-    assert_equal "2026-12-07", archive.at_css("#category-v8 + ul time").text
+    assert_equal "2026-12-01", archive.at_css("#category-v8 + ul time").text
   end
 
   def test_target_is_optional_and_escaped
@@ -39,9 +39,23 @@ class ArchiveTest < Minitest::Test
 
     targets = archive.css(".archive-post-summary span.archive-post-target")
     assert_equal 1, targets.length
-    assert_equal "V8 <script>unsafe()</script> & TurboFan", targets.first.text
+    assert_equal "<script>unsafe()</script> & TurboFan", targets.first.text
     assert_empty targets.first.element_children
-    assert_equal ["Issue 9", "Issue 99"], titles_in(archive, "v8")
+    assert_equal ["Issue 99", "Issue 9"], titles_in(archive, "v8")
+  end
+
+  def test_only_v8_category_targets_lose_a_leading_v8_prefix
+    posts = [
+      post("Issue 99", "V8", "2026-12-07", target: "V8 TurboFan"),
+      post("Issue 9", "V8", "2026-12-08", target: "TurboFan V8 integration"),
+      post("A project", "Project", "2026-12-14", target: "V8 tooling")
+    ]
+
+    archive = render_archive(posts)
+    assert_equal ["TurboFan", "TurboFan V8 integration"],
+                 archive.css("#category-v8 + ul .archive-post-target").map(&:text)
+    assert_equal "V8 tooling", archive.at_css("#category-project + ul .archive-post-target").text
+    assert_equal "V8 TurboFan", posts.first["target"]
   end
 
   def test_empty_categories_are_omitted

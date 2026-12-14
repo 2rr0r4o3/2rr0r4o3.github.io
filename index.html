@@ -14,16 +14,16 @@ description: V8 and Linux kernel vulnerability analyses and project write-ups.
 
   {% case section %}
   {% when "V8" %}
-    {% assign issues = category_posts | group_by_exp: "post", "post.title | split: ' ' | last | plus: 0" | sort: "name" %}
+    {% assign issues = category_posts | group_by_exp: "post", "post.title | split: ' ' | last | plus: 0" | sort: "name" | reverse %}
     {% assign category_posts = "" | split: "" %}
     {% for issue in issues %}
       {% assign category_posts = category_posts | concat: issue.items %}
     {% endfor %}
   {% when "Linux kernel" %}
-    {% assign years = category_posts | group_by_exp: "post", "post.cve | split: '-' | slice: 1 | first | plus: 0" | sort: "name" %}
+    {% assign years = category_posts | group_by_exp: "post", "post.cve | split: '-' | slice: 1 | first | plus: 0" | sort: "name" | reverse %}
     {% assign category_posts = "" | split: "" %}
     {% for year in years %}
-      {% assign cves = year.items | group_by_exp: "post", "post.cve | split: '-' | last | plus: 0" | sort: "name" %}
+      {% assign cves = year.items | group_by_exp: "post", "post.cve | split: '-' | last | plus: 0" | sort: "name" | reverse %}
       {% for cve in cves %}
         {% assign category_posts = category_posts | concat: cve.items %}
       {% endfor %}
@@ -40,7 +40,12 @@ description: V8 and Linux kernel vulnerability analyses and project write-ups.
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
         <div class="archive-post-summary">
           <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          {% if post.target %}<span class="archive-post-target">{{ post.target | escape }}</span>{% endif %}
+          {% assign target = post.target %}
+          {% assign target_prefix = target | slice: 0, 3 %}
+          {% if section == "V8" and target_prefix == "V8 " %}
+            {% assign target = target | remove_first: "V8 " %}
+          {% endif %}
+          {% if target %}<span class="archive-post-target">{{ target | escape }}</span>{% endif %}
         </div>
       </li>
       {% endfor %}
