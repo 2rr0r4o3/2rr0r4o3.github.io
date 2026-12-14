@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: ko
+section: V8
 title: "Issue 349788229"
 description: "Mark-Compact가 weak target의 marking 시점 class를 worklist에 남긴 뒤, always-live replacement를 clear하거나 unmarked non-Map을 Map layout으로 읽은 과정."
 date: 2026-12-08 20:12:55 +0900

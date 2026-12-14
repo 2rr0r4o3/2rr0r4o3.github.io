@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: ko
+section: V8
 title: "Issue 357496257"
 description: "Maglev가 Smi로 정확히 표현되는 constant folding 결과를 Float64Constant로 유지한 뒤 fast JSArray::length에 HeapNumber로 기록해 keyed access가 tagged·double backing store 바깥을 읽고 쓰게 된 과정."
 date: 2026-12-10 14:38:47 +0900

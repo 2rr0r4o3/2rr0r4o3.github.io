@@ -1,26 +1,55 @@
 ---
 layout: default
-description: Root-cause analyses of vulnerabilities in browser engines and the Linux kernel.
+description: V8 and Linux kernel vulnerability analyses and project write-ups.
 ---
 <div class="archive">
   <h1 class="archive-title">Post</h1>
 
-  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-  {% for year in years %}
-  <section class="archive-year" aria-labelledby="year-{{ year.name }}">
-    <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+  {% assign sections = "V8|Linux kernel|Project" | split: "|" %}
+  {% assign visible_posts = 0 %}
+  {% for section in sections %}
+  {% assign category_posts = site.posts | where: "section", section %}
+  {% if category_posts.size == 0 %}{% continue %}{% endif %}
+  {% assign visible_posts = visible_posts | plus: category_posts.size %}
+
+  {% case section %}
+  {% when "V8" %}
+    {% assign issues = category_posts | group_by_exp: "post", "post.title | split: ' ' | last | plus: 0" | sort: "name" %}
+    {% assign category_posts = "" | split: "" %}
+    {% for issue in issues %}
+      {% assign category_posts = category_posts | concat: issue.items %}
+    {% endfor %}
+  {% when "Linux kernel" %}
+    {% assign years = category_posts | group_by_exp: "post", "post.cve | split: '-' | slice: 1 | first | plus: 0" | sort: "name" %}
+    {% assign category_posts = "" | split: "" %}
+    {% for year in years %}
+      {% assign cves = year.items | group_by_exp: "post", "post.cve | split: '-' | last | plus: 0" | sort: "name" %}
+      {% for cve in cves %}
+        {% assign category_posts = category_posts | concat: cve.items %}
+      {% endfor %}
+    {% endfor %}
+  {% when "Project" %}
+    {% assign category_posts = category_posts | sort: "date" | reverse %}
+  {% endcase %}
+
+  <section class="archive-category" aria-labelledby="category-{{ section | slugify }}">
+    <h2 id="category-{{ section | slugify }}">{{ section }}</h2>
     <ul class="archive-posts">
-      {% for post in year.items %}
+      {% for post in category_posts %}
       <li>
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <div class="archive-post-summary">
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          {% if post.target %}<span class="archive-post-target">{{ post.target | escape }}</span>{% endif %}
+        </div>
       </li>
       {% endfor %}
     </ul>
   </section>
-  {% else %}
+  {% endfor %}
+  {% if visible_posts == 0 %}
   <div class="archive-empty">
     <p>No posts yet.</p>
   </div>
-  {% endfor %}
+  {% endif %}
 </div>
