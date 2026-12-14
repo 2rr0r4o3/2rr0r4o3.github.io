@@ -3,7 +3,7 @@ layout: post
 lang: ko
 title: "Issue 411802156"
 description: "ThrowingScope가 Identity의 Tagged representation을 Word32 OpIndex에 기록해 retagging을 생략하고 pointer-compression cage의 4-byte 정렬 위치에 HeapObject reference를 형성한 과정."
-date: 2026-12-09 00:00:00 +0900
+date: 2026-12-14 13:01:31 +0900
 target: V8 Turbolev
 permalink: /ko/2026/12/09/chromium-issue-411802156.html
 alternate_en: /2026/12/09/chromium-issue-411802156.html

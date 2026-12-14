@@ -3,7 +3,7 @@ layout: post
 lang: ko
 title: "Issue 398431403"
 description: "TypedArray 밖이면서 OtherObject와 overlap하지 않는 값을 TypedArray에 합쳤을 때, TurboFan이 union을 singleton false로 추론해 실제 TypedArray의 ArrayBuffer.isView()를 FalseConstant로 치환한 과정."
-date: 2026-12-09 00:00:00 +0900
+date: 2026-12-13 14:30:00 +0900
 target: V8 TurboFan typer
 permalink: /ko/2026/12/09/chromium-issue-398431403.html
 alternate_en: /2026/12/09/chromium-issue-398431403.html

@@ -3,7 +3,7 @@ layout: post
 lang: ko
 title: "Issue 354502997"
 description: "V8의 실험적 x64 sticky-mark-bits write barrier가 host mark bit를 반대로 검사해 old-to-young edge를 누락하고 reclaimed storage를 가리키는 strong pointer를 남긴 과정."
-date: 2026-12-08 00:00:00 +0900
+date: 2026-12-09 19:58:02 +0900
 target: V8 Sticky Mark Bits GC
 permalink: /ko/2026/12/08/chromium-issue-354502997.html
 alternate_en: /2026/12/08/chromium-issue-354502997.html

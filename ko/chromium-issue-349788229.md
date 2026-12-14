@@ -3,7 +3,7 @@ layout: post
 lang: ko
 title: "Issue 349788229"
 description: "Mark-Compact가 weak target의 marking 시점 class를 worklist에 남긴 뒤, always-live replacement를 clear하거나 unmarked non-Map을 Map layout으로 읽은 과정."
-date: 2026-12-07 00:00:00 +0900
+date: 2026-12-08 20:12:55 +0900
 target: V8 Mark-Compact GC
 permalink: /ko/2026/12/07/chromium-issue-349788229.html
 alternate_en: /2026/12/07/chromium-issue-349788229.html

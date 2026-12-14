@@ -3,7 +3,7 @@ layout: post
 lang: ko
 title: "Issue 339759428"
 description: "Maglev의 lazy-deopt point 누락이 saved return PC를 손상시키고, 해당 PC가 소비되는 상황에서 shifted instruction decoding과 out-of-bounds memory access로 전개되는 과정."
-date: 2026-12-04 00:00:00 +0900
+date: 2026-12-06 23:23:02 +0900
 target: V8 Maglev
 permalink: /ko/2026/12/04/chromium-issue-339759428.html
 alternate_en: /2026/12/04/chromium-issue-339759428.html
